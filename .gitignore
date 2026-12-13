@@ -1,0 +1,20 @@
+# Laufzeitdaten (Lernstand, Uploads, Sitzungsschlüssel) und lokale Testdaten
+data/*
+!data/.gitkeep
+.dev-data/
+
+# Passwörter und Schlüssel
+.env
+docker-compose.override.yml
+
+# Tailwind-Build
+node_modules/
+tailwind/.scan.html
+tailwind/.out.css
+
+# Python, Betriebssysteme
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

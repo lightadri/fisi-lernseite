@@ -1,0 +1,26 @@
+# Lernseite mit dauerhaftem Speicher. Passwort und Schlüssel stehen in .env (Vorlage: .env.example), nie hier.
+services:
+  website:
+    image: python:3.12-alpine
+    container_name: lernseite
+    command: python /app/server.py
+    restart: unless-stopped
+    ports:
+      - "8080:8000"
+    environment:
+      APP_USER: ${APP_USER:-lernen}
+      APP_PASS: ${APP_PASS:?APP_PASS in .env setzen}
+      MAX_MB: "200"
+      DATA_DIR: /data
+      PUBLIC_DIR: /web
+      PYTHONUNBUFFERED: "1"
+      # KI (optional, kostenlos): leer = aus
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: "gemini-flash-latest"
+      # Ersatzmodell, falls Google das Hauptmodell gerade überlastet meldet
+      GEMINI_FALLBACK: "gemini-flash-lite-latest"
+      AI_DAILY: "40"
+    volumes:
+      - ./app:/app:ro
+      - ./html:/web:ro
+      - ./data:/data

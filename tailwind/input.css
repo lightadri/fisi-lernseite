@@ -1,0 +1,16 @@
+/* Tailwind-Quelltext der Lernseite. Nach Änderungen hier oder an Tailwind-Klassen in index.html:
+   im Ordner lernseite/tailwind `npm run build` ausführen.
+   Ohne globalen Reset (Preflight): nur Theme-Variablen und Utilities, Farben kommen aus den Variablen der Seite.
+   Reihenfolge der Ebenen: eigenes CSS (site) zuerst, Tailwind-Klassen (utilities) gewinnen. */
+@layer site, theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Nur die Seite durchsuchen (ohne das bereits eingebettete CSS, das legt build.js als .scan.html ab). */
+@source "./.scan.html";
+
+@theme inline {
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-surface: var(--surface); --color-canvas: var(--bg);
+  --color-line: var(--line); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-soft: var(--soft);
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+}

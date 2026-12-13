@@ -1,0 +1,13 @@
+{
+  "name": "lernseite-tailwind",
+  "private": true,
+  "description": "Erzeugt das Tailwind-CSS und bettet es in html/index.html ein. Nur zum Bauen, nicht auf dem NAS nötig.",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node build.js --check"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}
